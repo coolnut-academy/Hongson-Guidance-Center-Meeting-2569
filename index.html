@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Education Sandbox | อบรมเชิงปฏิบัติการสร้างนวัตกรรมการแนะแนวดิจิทัล</title>
+    <meta name="description" content="ศูนย์แนะแนวจังหวัดแม่ฮ่องสอน: อบรมเชิงปฏิบัติการสร้างนวัตกรรมการแนะแนวดิจิทัลผ่านแพลตฟอร์ม HONGSON THE ONE">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Smart Education Sandbox | แนะแนวดิจิทัล">
+    <meta property="og:description" content="อบรมเชิงปฏิบัติการสำหรับครูและบุคลากรทางการศึกษา เพื่อสร้างแผนการเรียนรู้ออนไลน์และเว็บแอปประเมินความถนัด">
+    <meta property="og:image" content="https://i.postimg.cc/2Sdscm4z/T-Folio-(1).png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="https://i.postimg.cc/2Sdscm4z/T-Folio-(1).png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // Dark Blue
+                        secondary: '#0f766e', // Teal Green
+                        accent: '#b45309', // Amber Gold
+                        royalBlue: '#3b82f6',
+                        emeraldGreen: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #f8fafc; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #0d9488, #d97706);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 50%, #1e1b4b 100%);
+        }
+        .shadow-premium {
+            box-shadow: 0 10px 30px -5px rgba(30, 58, 138, 0.08), 0 5px 15px -5px rgba(15, 118, 110, 0.08);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-blue-800 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <div class="w-9 h-9 shrink-0 overflow-hidden rounded-full shadow-md border border-blue-100 bg-white flex items-center justify-center">
+                        <img src="https://i.postimg.cc/2Sdscm4z/T-Folio-(1).png" alt="Logo" class="w-7 h-7 object-contain rounded-full">
+                    </div>
+                    <span class="font-bold text-base lg:text-lg tracking-tight text-gray-900 hidden sm:block">
+                        Smart Education <span class="text-primary">Sandbox</span> 
+                        <span class="text-xs font-semibold text-teal-700 ml-1.5 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100">แนะแนวดิจิทัล</span>
+                    </span>
+                    <span class="font-bold text-base tracking-tight text-gray-900 sm:hidden">
+                        HONGSON<span class="text-primary"> Sandbox</span>
+                    </span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-5 lg:space-x-7 text-sm">
+                    <a href="#about-event" class="text-gray-600 hover:text-primary transition font-medium">รายละเอียดงาน</a>
+                    <a href="#workflow" class="text-gray-600 hover:text-primary transition font-medium">ขั้นตอนการเรียน</a>
+                    <a href="#templates" class="text-gray-600 hover:text-primary transition font-medium">เทมเพลตสำหรับเรียน</a>
+                    <a href="#prompts" class="text-gray-600 hover:text-primary transition font-medium">คำสั่ง AI (Prompt)</a>
+                    <a href="#team" class="text-gray-600 hover:text-primary transition font-medium">คณะวิทยากร</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none p-2" aria-label="เมนูหลัก" aria-controls="mobile-menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100 shadow-xl absolute top-full w-full left-0 z-40 transition-all duration-300">
+            <div class="px-4 py-4 flex flex-col space-y-3">
+                <a href="#about-event" class="text-gray-600 hover:text-primary hover:bg-blue-50 transition font-medium text-base p-3 rounded-xl mobile-link flex items-center"><i class="fa-solid fa-circle-info mr-3 w-6 text-center text-primary/70"></i>รายละเอียดงาน</a>
+                <a href="#workflow" class="text-gray-600 hover:text-primary hover:bg-blue-50 transition font-medium text-base p-3 rounded-xl mobile-link flex items-center"><i class="fa-solid fa-book-open mr-3 w-6 text-center text-primary/70"></i>ขั้นตอนการเรียน</a>
+                <a href="#templates" class="text-gray-600 hover:text-primary hover:bg-blue-50 transition font-medium text-base p-3 rounded-xl mobile-link flex items-center"><i class="fa-solid fa-download mr-3 w-6 text-center text-primary/70"></i>เทมเพลตสำหรับเรียน</a>
+                <a href="#prompts" class="text-gray-600 hover:text-primary hover:bg-blue-50 transition font-medium text-base p-3 rounded-xl mobile-link flex items-center"><i class="fa-solid fa-terminal mr-3 w-6 text-center text-primary/70"></i>คลังคำสั่ง AI (Prompt)</a>
+                <a href="#team" class="text-gray-600 hover:text-primary hover:bg-blue-50 transition font-medium text-base p-3 rounded-xl mobile-link flex items-center"><i class="fa-solid fa-users mr-3 w-6 text-center text-primary/70"></i>คณะวิทยากร</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-28 pb-14 lg:pt-36 lg:pb-20 overflow-hidden border-b border-gray-100">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-50/60 via-white to-teal-50/40 opacity-95"></div>
+            <!-- Animated shapes -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-amber-200 mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 mb-20 w-80 h-80 rounded-full bg-teal-200 mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Large Centered Circular Logo -->
+            <div class="flex justify-center mb-6">
+                <div class="w-24 h-24 rounded-full shadow-premium border-4 border-white bg-white flex items-center justify-center overflow-hidden transition-transform duration-300 hover:scale-105">
+                    <img src="https://i.postimg.cc/2Sdscm4z/T-Folio-(1).png" alt="T-Folio Premium Logo" class="w-18 h-18 object-contain rounded-full">
+                </div>
+            </div>
+
+            <span class="inline-block py-1.5 px-4 rounded-full bg-teal-100 text-teal-900 text-xs sm:text-sm font-bold mb-5 border border-teal-200 shadow-sm uppercase tracking-wide">
+                <i class="fa-solid fa-graduation-cap mr-1.5"></i> โครงการอบรมเชิงปฏิบัติการสำหรับครูและบุคลากรทางการศึกษา
+            </span>
+            
+            <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-6 leading-tight font-prompt">
+                <span class="block text-xl md:text-2xl text-slate-500 font-medium mb-3">สร้างแผนการจัดการเรียนรู้ออนไลน์และเว็บแอปพลิเคชันประเมินความถนัด</span>
+                <span class="gradient-text font-extrabold text-3xl md:text-5xl lg:text-6xl block mt-2 pb-1 font-prompt">
+                    เพื่อการแนะแนวผู้เรียน ผ่านแพลตฟอร์ม HONGSON THE ONE
+                </span>
+            </h1>
+            
+            <p class="mt-4 text-base md:text-lg text-gray-600 max-w-4xl mx-auto mb-8 font-sarabun leading-relaxed">
+                อบรมเชิงปฏิบัติการเพื่อพัฒนาทักษะการสร้างเว็บแอปพลิเคชัน เพื่อการจัดการเรียนรู้และการแนะแนวผู้เรียน <br>
+                <span class="font-semibold text-teal-800">"พัฒนาการศึกษา ด้วยนวัตกรรมดิจิทัล เพื่อผู้เรียนทุกคน"</span>
+            </p>
+
+            <div class="flex flex-col items-center">
+                <!-- Action Alert Area -->
+                <div class="inline-flex items-start md:items-center text-xs sm:text-sm font-medium text-amber-900 bg-amber-50 px-5 py-3.5 rounded-2xl border border-amber-200 shadow-sm max-w-3xl text-left md:text-center mb-6">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2.5 text-amber-600 text-lg md:text-base shrink-0 mt-0.5 md:mt-0"></i> 
+                    <span class="font-sarabun"><strong>คำแนะนำการใช้ AI:</strong> ในการใช้งาน <strong>AI Gemini</strong> กรุณาตั้งค่า Model เป็น <strong>Gemini 3.5 Flash</strong> และเปิดใช้งานโหมด <strong>Canvas</strong> เพื่อทำการแก้ไข คัดลอก และดูพรีวิวหน้าเว็บจริงแบบเรียลไทม์เสมอ</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
+                    <a href="#templates" class="bg-primary hover:bg-blue-900 text-white font-bold py-3.5 px-8 rounded-full shadow-lg shadow-blue-900/10 transition-all transform hover:-translate-y-1 flex items-center justify-center">
+                        <i class="fa-solid fa-file-invoice mr-2 text-yellow-300"></i> ดาวน์โหลดเทมเพลต
+                    </a>
+                    <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 text-gray-800 border border-slate-200 font-bold py-3.5 px-8 rounded-full shadow-sm transition-all transform hover:-translate-y-1 flex items-center justify-center">
+                        <i class="fa-solid fa-wand-magic-sparkles text-blue-600 mr-2"></i> สั่งงาน Google Gemini
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details Section (Matching Image Poster Metadata) -->
+    <section id="about-event" class="py-12 bg-white scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-3xl text-white p-6 md:p-10 shadow-xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-grid opacity-10"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Box 1: Event Schedule -->
+                    <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm text-slate-400 font-medium">วันจัดอบรม</h3>
+                            <p class="text-lg font-bold mt-1 text-yellow-400">วันพฤหัสบดีที่ 25 มิถุนายน พ.ศ. 2569</p>
+                            <p class="text-xs text-slate-300 mt-1">ดำเนินโครงการในพื้นที่นวัตกรรมการศึกษา</p>
+                        </div>
+                    </div>
+
+                    <!-- Box 2: Location -->
+                    <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500 text-white flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm text-slate-400 font-medium">สถานที่จัดอบรม</h3>
+                            <p class="text-base font-bold mt-1 text-white">ห้องเรียนพื้นที่นวัตกรรม (ห้องคอมพิวเตอร์ในห้องสมุด)</p>
+                            <p class="text-xs text-teal-300 mt-1">โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</p>
+                        </div>
+                    </div>
+
+                    <!-- Box 3: Organizer -->
+                    <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500 text-white flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-users-rectangle"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm text-slate-400 font-medium">ผู้จัดงาน</h3>
+                            <p class="text-lg font-bold mt-1 text-white">ศูนย์แนะแนวจังหวัดแม่ฮ่องสอน</p>
+                            <p class="text-xs text-blue-300 mt-1">เครือข่ายความร่วมมือเพื่อการแนะแนวผู้เรียนอย่างยั่งยืน</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Benefits Row -->
+                <div class="mt-8 pt-8 border-t border-white/10 relative z-10">
+                    <h3 class="text-center font-bold text-lg mb-6 text-white font-prompt flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check text-yellow-400"></i> สิ่งที่ผู้เข้ารับการอบรมจะได้รับหลังผ่านเวิร์กชอป
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center font-sarabun">
+                        <div class="p-4 bg-slate-800/40 rounded-xl border border-white/5">
+                            <div class="text-xl text-teal-400 mb-2"><i class="fa-solid fa-laptop-code"></i></div>
+                            <p class="text-xs font-semibold text-slate-200 leading-relaxed">เรียนรู้การสร้างเว็บแอปพลิเคชันอย่างง่าย</p>
+                        </div>
+                        <div class="p-4 bg-slate-800/40 rounded-xl border border-white/5">
+                            <div class="text-xl text-yellow-400 mb-2"><i class="fa-solid fa-robot"></i></div>
+                            <p class="text-xs font-semibold text-slate-200 leading-relaxed">ประยุกต์ใช้ AI ช่วยสร้างโค้ดและดีไซน์</p>
+                        </div>
+                        <div class="p-4 bg-slate-800/40 rounded-xl border border-white/5">
+                            <div class="text-xl text-blue-400 mb-2"><i class="fa-regular fa-clipboard"></i></div>
+                            <p class="text-xs font-semibold text-slate-200 leading-relaxed">พัฒนาแผนการจัดการเรียนรู้ออนไลน์</p>
+                        </div>
+                        <div class="p-4 bg-slate-800/40 rounded-xl border border-white/5">
+                            <div class="text-xl text-emerald-400 mb-2"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                            <p class="text-xs font-semibold text-slate-200 leading-relaxed">สร้างเครื่องมือประเมินความถนัดนักเรียน</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="py-16 bg-slate-50 border-t border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-teal-600 font-bold tracking-wider uppercase text-xs">Work Process</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-1 font-prompt">ขั้นตอนการสร้างนวัตกรรมดิจิทัล 3 ขั้นตอน</h2>
+                <p class="mt-2 text-sm text-gray-500 font-sarabun">กระบวนการเรียนรู้และนำไปลงมือปฏิบัติจริงเพื่อสร้างเว็บแอปส่วนบุคคล</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="relative flex flex-col p-6 bg-white rounded-2xl border border-slate-200 hover:shadow-premium transition-all duration-300">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <div class="absolute top-5 right-6 text-slate-200 text-5xl font-black opacity-30 select-none font-mono">1</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">ดาวน์โหลดเทมเพลตต้นแบบ</h3>
+                    <p class="text-gray-600 text-sm font-sarabun leading-relaxed">ดาวน์โหลดโค้ดโครงสร้าง 2 ส่วนหลักคือ แผนการจัดการเรียนรู้แนะแนว (Guidance Plan) และระบบสำรวจ RIASEC (MyFuture) เพื่อเป็นวัตถุดิบในการส่งต่อให้ AI</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative flex flex-col p-6 bg-blue-50/50 rounded-2xl border border-blue-100 hover:shadow-premium transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-200 text-blue-800 rounded-xl flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="absolute top-5 right-6 text-blue-200 text-5xl font-black opacity-40 select-none font-mono">2</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">ปรับแต่งเนื้อหาด้วย AI (Gemini)</h3>
+                    <p class="text-gray-600 text-sm font-sarabun leading-relaxed">อัปโหลดไฟล์ HTML ส่งเข้าไปใน Gemini พร้อมคัดลอก Prompt จากคลังคำสั่งด้านล่าง เพื่อสั่งการให้ AI เขียนวิเคราะห์และปรับเนื้อหาให้เป็นของตัวคุณเอง</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex flex-col p-6 bg-teal-50/50 rounded-2xl border border-teal-100 hover:shadow-premium transition-all duration-300">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-800 rounded-xl flex items-center justify-center text-xl font-bold mb-5 shadow-sm">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="absolute top-5 right-6 text-teal-200 text-5xl font-black opacity-40 select-none font-mono">3</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">นำขึ้นระบบออนไลน์ฟรี (GitHub Pages)</h3>
+                    <p class="text-gray-600 text-sm font-sarabun leading-relaxed">คัดลอกโค้ด HTML ใหม่ที่ AI ปรับปรุงแก้ไขเสร็จสิ้น นำไปวางในระบบ GitHub ของคุณเพื่อรันระบบเป็นลิงก์เว็บไซต์ของตนเองและเผยแพร่ผลงานได้ทันที</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-primary font-bold tracking-wider uppercase text-xs">Sandbox Web Templates</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-1 font-prompt">เทมเพลตต้นแบบสำหรับการพัฒนา</h2>
+                <p class="mt-2 text-sm text-gray-500 font-sarabun max-w-2xl mx-auto">ในการจัดอบรมนี้ คุณจะได้เป็นเจ้าของระบบนวัตกรรมการเรียนรู้และให้คำปรึกษาดิจิทัลอย่างสมบูรณ์แบบทั้ง 2 รูปแบบนี้</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Template 1: Digital Plan (Guidance-Digital-Plan) -->
+                <div class="bg-slate-50 rounded-2xl shadow-premium border border-slate-200/60 overflow-hidden flex flex-col">
+                    <div class="h-44 bg-indigo-900 relative flex items-center p-6 text-white overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 opacity-95"></div>
+                        <div class="relative z-10 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-xl text-yellow-400">
+                                <i class="fa-solid fa-file-invoice"></i>
+                            </div>
+                            <div>
+                                <span class="bg-indigo-700/50 border border-indigo-500 text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider text-indigo-200">นวัตกรรมตัวที่ 1 (ฝั่งครู)</span>
+                                <h3 class="font-bold text-lg leading-tight mt-0.5">Digital Lesson Plan</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between font-sarabun text-sm text-gray-600">
+                        <div>
+                            <h4 class="text-base font-bold text-gray-900 mb-2 font-prompt flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-open text-indigo-600"></i> แผนการจัดกิจกรรมแนะแนวออนไลน์
+                            </h4>
+                            <p class="leading-relaxed mb-6">
+                                แผนการจัดการเรียนรู้แนะแนวเชิงรุกที่มาพร้อมกับฟังก์ชันอำนวยความสะดวกให้คุณครู เช่น ระบบข้อตกลงพื้นที่ปลอดภัย แดชบอร์ดสรุปกิจกรรมสลับนาทีการสอน (50/60/100 นาที) ตัวควบคุมเครื่องมือสอน และฟอร์มสะท้อนคิดหลังสอน (Teacher Reflection/Supervision) ที่บันทึกเก็บแคชหรือส่งเข้า Google Sheets ออนไลน์ได้จริง
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <a href="https://drive.google.com/drive/folders/1LWSmWtwYPOzRJfSD1Yn7j2-4mhIOH0Js?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-900 hover:bg-indigo-950 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all shadow-sm font-prompt">
+                                <i class="fa-solid fa-cloud-arrow-down mr-2 text-yellow-400 animate-pulse"></i> ดาวน์โหลดโค้ดแผนแนะแนว (.html)
+                            </a>
+                            <a href="https://coolnut-academy.github.io/Guidance-Digital-Plan-Meeting2569/" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center transition-all font-prompt text-xs">
+                                <i class="fa-solid fa-magnifying-glass mr-2 text-indigo-500"></i> ดูเว็บตัวอย่างแผนแนะแนวต้นฉบับ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 2: Quiz Game (Student-Self-Discovery) -->
+                <div class="bg-slate-50 rounded-2xl shadow-premium border border-slate-200/60 overflow-hidden flex flex-col">
+                    <div class="h-44 bg-emerald-950 relative flex items-center p-6 text-white overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-950 via-emerald-900 to-green-950 opacity-95"></div>
+                        <div class="relative z-10 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-xl text-yellow-400">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div>
+                                <span class="bg-emerald-700/50 border border-emerald-500 text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider text-emerald-200">นวัตกรรมตัวที่ 2 (ฝั่งนักเรียน)</span>
+                                <h3 class="font-bold text-lg leading-tight mt-0.5">Student Self-Discovery</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between font-sarabun text-sm text-gray-600">
+                        <div>
+                            <h4 class="text-base font-bold text-gray-900 mb-2 font-prompt flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-line text-emerald-600"></i> ระบบสำรวจเป้าหมายอนาคต HONGSON MyFuture
+                            </h4>
+                            <p class="leading-relaxed mb-6">
+                                ระบบวิเคราะห์และสำรวจตนเองเชิงลึก (จิตวิทยาแนะแนว RIASEC) ครอบคลุมการจำแนกบุคลิกภาพความสนใจ คัดกรองระดับความถนัดเชิงรายวิชา และประมวลผลจัดหา 3 อันดับกลุ่มสายการเรียน/อาชีพที่เหมาะสมที่สุด พร้อมจัดพิมพ์รายงานสรุปผล และแผนการทำงาน Roadmap เป็นรายบุคคล
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <a href="https://drive.google.com/drive/folders/1whbWbv7Wv6VPF779CGhhVpUOeu9nYUa0?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all shadow-sm font-prompt">
+                                <i class="fa-solid fa-cloud-arrow-down mr-2 text-yellow-400 animate-pulse"></i> ดาวน์โหลดโค้ดควิซสำรวจตัวตน (.html)
+                            </a>
+                            <a href="https://coolnut-academy.github.io/Student-Self-Discovery-ForMeeting2069/" target="_blank" rel="noopener noreferrer" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center transition-all font-prompt text-xs">
+                                <i class="fa-solid fa-magnifying-glass mr-2 text-emerald-600"></i> ดูเว็บควิซสำรวจตัวตนต้นฉบับ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompt Guide Section -->
+    <section id="prompts" class="py-16 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-900 rounded-full filter blur-[120px] opacity-25 mt-10 mr-10"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-900 rounded-full filter blur-[120px] opacity-20 mb-10 ml-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <i class="fa-solid fa-terminal text-4xl text-teal-400 mb-3 animate-pulse"></i>
+                <h2 class="text-2xl md:text-3xl font-bold font-prompt">คลังคำสั่งวิศวกรรมคำสั่ง (Prompt Engineering Library)</h2>
+                <p class="mt-2 text-sm text-slate-400 font-sarabun max-w-2xl mx-auto">เพียงคัดลอกโครงสร้างคำสั่งเหล่านี้ ส่งเข้าไปคุยกับ AI หลังจากทำการส่งไฟล์ต้นแบบ เพื่อปรับเปลี่ยนระบบเป็นวิชาที่คุณต้องการได้ทันที</p>
+            </div>
+
+            <!-- Tab Buttons to choose Prompt Categories -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800 max-w-2xl mx-auto" role="tablist">
+                <button onclick="switchPromptCategory('plan')" id="tab-cat-plan" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-invoice"></i> สำหรับ แผนกิจกรรมแนะแนว
+                </button>
+                <button onclick="switchPromptCategory('discovery')" id="tab-cat-discovery" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-compass"></i> สำหรับ ระบบสำรวจตัวตน
+                </button>
+                <button onclick="switchPromptCategory('integration')" id="tab-cat-integration" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-link"></i> สำหรับ เชื่อม 2 เว็บไซต์
+                </button>
+                <button onclick="switchPromptCategory('database')" id="tab-cat-database" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-database"></i> ฐานข้อมูล & แก้ปัญหา
+                </button>
+            </div>
+
+            <!-- 1. CATEGORY: DIGITAL PLAN -->
+            <div id="prompt-cat-plan" class="space-y-6 max-w-4xl mx-auto">
+                <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700/80">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs bg-indigo-900/80 text-indigo-300 font-bold border border-indigo-700 px-3 py-1 rounded-full uppercase">คำสั่งหลักแผนการจัดกิจกรรม (Core Prompt 1)</span>
+                        <button onclick="copyPromptText('prompt-plan-code')" class="text-xs bg-slate-700 hover:bg-indigo-600 text-white transition px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> คัดลอกคำสั่ง
+                        </button>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl overflow-x-auto max-h-[350px] overflow-y-auto">
+                        <pre class="text-xs sm:text-sm font-mono text-green-400 leading-relaxed whitespace-pre-wrap font-sarabun" id="prompt-plan-code">คุณคือผู้เชี่ยวชาญด้านจิตวิทยาการศึกษา จิตวิทยาแนะแนว และนักพัฒนา Web App ด้านการศึกษา
+
+เป้าหมาย: ฉันแนบไฟล์ "Guidance-Digital-Plan.html" ซึ่งเป็นระบบโครงสร้างแผนแนะแนวดิจิทัลมาให้ ให้คุณปรับเปลี่ยนข้อความและรายละเอียดเนื้อหา "ด้านในไฟล์" ใหม่ทั้งหมด เพื่อปรับให้เหมาะสมสำหรับจัดกิจกรรมแนะแนวเชิงปฏิบัติการของฉัน โดยให้สอดรับกับความต้องการในท้องถิ่นและระดับชั้นจริง โดยที่โครงสร้างระบบการคำนวณและ Layout ห้ามพังเสียหาย
+
+ข้อมูลสำคัญสำหรับการนำไปเปลี่ยนแทนที่ (กรอกข้อมูลในวงเล็บได้เลย):
+- ระดับชั้นที่สอน: [ระบุระดับชั้น เช่น มัธยมศึกษาปีที่ 3]
+- โรงเรียนผู้ใช้: [ระบุชื่อโรงเรียนของคุณ]
+- ชื่อครูผู้สอน: [ระบุชื่อของคุณ]
+- หัวข้อแผนกิจกรรมแนะแนวที่ต้องการ: [ระบุเรื่อง เช่น การค้นพบเป้าหมายและการทำงานเป็นทีมในศตวรรษที่ 21]
+- ธีมสีระบบที่คาดหวัง: [ระบุสี เช่น โทนสีเขียวพาสเทล / ครามน้ำทะเล]
+
+ข้อกำหนดการทำงานของ AI:
+1. การเปลี่ยนข้อมูล: ให้สืบค้นโครงสร้างตัวแปรในแท็ก script และเนื้อหา text แผนจัดการเรียนรู้เพื่อแปลงคำศัพท์แนะแนวให้ตรงหัวข้อใหม่
+2. ฟังก์ชันระบบ: ห้ามทำโครงสร้างแถบควบคุม สไลด์จับเวลานาที (50/60/100 นาที) และระบบประเมินนิเทศพังเสียหายหรือขาดหายไป
+3. การส่งออกข้อมูล: ปรับเปลี่ยนธีมสี CSS/Tailwind ในหัวข้อหลัก ๆ ให้สอดคล้องกัน และส่งตัวโค้ด HTML ใหม่ทั้งไฟล์กลับมาในกล่องเดียวทันที โดยห้ามตัดทอนโค้ด (Truncate) และห้ามตอบมีคำอธิบายใดๆ นอกเหนือจากตัวโค้ด</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. CATEGORY: DISCOVERY (RIASEC QUIZ) -->
+            <div id="prompt-cat-discovery" class="hidden space-y-6 max-w-4xl mx-auto">
+                <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700/80">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs bg-emerald-900/80 text-emerald-300 font-bold border border-emerald-700 px-3 py-1 rounded-full uppercase">คำสั่งปรับแต่งควิซ RIASEC (Core Prompt 2)</span>
+                        <button onclick="copyPromptText('prompt-discovery-code')" class="text-xs bg-slate-700 hover:bg-emerald-600 text-white transition px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> คัดลอกคำสั่ง
+                        </button>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl overflow-x-auto max-h-[350px] overflow-y-auto">
+                        <pre class="text-xs sm:text-sm font-mono text-green-400 leading-relaxed whitespace-pre-wrap font-sarabun" id="prompt-discovery-code">คุณคือผู้เชี่ยวชาญด้านจิตวิทยาการวัดประเมินผลอาชีพ (Psychometrics) และ Web Developer ฝั่งแนะแนวนวัตกรรม
+
+เป้าหมาย: ปรับเปลี่ยนไฟล์ "Student-Self-Discovery.html" ที่ฉันส่งมาให้ใหม่ เพื่อสร้างโมดูลระบบประเมินตัวตนเป้าหมายและการเรียนต่อเฉพาะท้องถิ่น โดยคุณต้องเข้าไปค้นหาและแก้ไขตัวแปรข้อมูลด้านในโค้ดตามโจทย์ที่ฉันกำหนด
+
+ข้อมูลสำคัญสำหรับการนำไปเปลี่ยนแทนที่ (กรอกข้อมูลในวงเล็บได้เลย):
+- จังหวัด/ภูมิภาคเป้าหมาย: [ระบุจังหวัด เช่น ภาคเหนือตอนบน / จังหวัดแม่ฮ่องสอน]
+- เครือข่ายสถาบันที่ต้องการนำมาจัดระบบแนะแนว: [ระบุชื่อมหาวิทยาลัย หรือ วิทยาลัยเทคโนโลยีท้องถิ่นที่ใกล้บ้าน]
+- รายการชุดคำถามวัดใจ: [ต้องการให้เขียนข้อคำถาม RIASEC ใหม่ให้ออกเชิงกิจกรรมวัยรุ่นยุคดิจิทัลมากขึ้นหรือไม่? ระบุความต้องการได้เลย]
+
+ข้อกำหนดการทำงานของ AI:
+1. รักษาลอจิกคณิตศาสตร์: ห้ามลบหรือทำลาย Logic ตัวตรวจคำตอบ, ฟังก์ชันการคำนวณเวกเตอร์ Cosine Similarity และระบบประมวลผลคะแนน Standard Deviation 6 ด้าน
+2. อัปเกรดฐานข้อมูล: ปรับชุดตัวแปรข้อมูลของ `UNIVERSITY_DIRECTORY` และกลุ่มสถาบันปลายทาง รวมถึง Roadmap คอยแนะแนวให้นักเรียนสืบค้นหาข้อมูลได้จริง
+3. ตกแต่ง Interface: แปลงธีมสี Tailwind CSS ให้เหมาะสมตามสีหลักของสถาบันที่ระบุ และส่งไฟล์ HTML สมบูรณ์ทั้งชิ้นกลับคืนมาโดยไม่มีคำอธิบายสรุปนอกกรอบโค้ดเด็ดขาด</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. CATEGORY: INTER-LINKING (RE-ENGINEERED WEB INTERCONNECTIVITY) -->
+            <div id="prompt-cat-integration" class="hidden space-y-6 max-w-4xl mx-auto">
+                <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700/80">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs bg-cyan-900/80 text-cyan-300 font-bold border border-cyan-700 px-3 py-1 rounded-full uppercase">คำสั่งเชื่อมต่อระบบ 2 หน้าเว็บเข้าหากัน (Integration Prompt)</span>
+                        <button onclick="copyPromptText('prompt-integration-code')" class="text-xs bg-slate-700 hover:bg-cyan-600 text-white transition px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> คัดลอกคำสั่ง
+                        </button>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl overflow-x-auto max-h-[350px] overflow-y-auto">
+                        <pre class="text-xs sm:text-sm font-mono text-green-400 leading-relaxed whitespace-pre-wrap font-sarabun" id="prompt-integration-code">คุณคือผู้เชี่ยวชาญด้านการพัฒนาเว็บและจิตวิทยาการแนะแนวเชิงรุก
+
+เป้าหมาย: ฉันต้องการแก้ไขไฟล์ "Guidance-Digital-Plan.html" (แผนการจัดกิจกรรมแนะแนวออนไลน์ของครู) เพื่อเชื่อมต่อเข้ากับระบบสำรวจรู้จักตนเองออนไลน์ "HONGSON MyFuture" (ที่ฉันนำขึ้นระบบ GitHub Pages ออนไลน์เรียบร้อยแล้ว) โดยให้ระบบของครูและเด็กทำงานร่วมกันได้อย่างสมบูรณ์
+
+ข้อมูลลิงก์ปลายทาง (กรุณาแทนที่ในวงเล็บด้วยลิงก์จริงของคุณครู):
+- URL เว็บไซต์สำรวจตัวตนของนักเรียน (MyFuture): [วางลิงก์หน้าเว็บนักเรียนของคุณครูตรงนี้ เช่น https://username.github.io/my-future-mhs/]
+
+ข้อกำหนดและขอบเขตการทำงานของ AI:
+1. มองหาตัวแปรกำหนดค่า "PLAN_CONFIG" หรือจุดที่ระบุ "studentSelfDiscoveryUrl" ภายในแท็ก &lt;script&gt; ของไฟล์ Guidance-Digital-Plan.html แล้วแก้ไขแทนที่ค่าเดิมด้วย URL ลิงก์ที่ฉันกำหนดไว้ด้านบนให้เรียบร้อย
+2. ตรวจสอบว่าฟังก์ชัน "launchApp()" และกลไกปุ่มเริ่มระบบ "btn-launch-primary" และปุ่ม "btn-open-discovery" ทั้งหมดทำงานได้อย่างสมบูรณ์โดยชี้ไปยัง URL ลิงก์ใหม่นี้
+3. ส่งผลลัพธ์คืนมาให้ฉันในกล่องโค้ดเดียว โดยครอบคลุมโครงสร้าง HTML และ JavaScript ของ Guidance-Digital-Plan.html ทั้งไฟล์อย่างสมบูรณ์ ห้ามเขียนอธิบายเพิ่มเติม และห้ามตัดทอนโค้ด (Truncate) ใดๆ ทั้งสิ้น เพื่อให้ฉันสามารถก๊อปปี้ไปวางทับบน GitHub ได้ทันที</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. CATEGORY: DATABASE & TROUBLESHOOTING -->
+            <div id="prompt-cat-database" class="hidden space-y-6 max-w-4xl mx-auto">
+                <!-- DB Prompt -->
+                <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700/80">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs bg-amber-950/80 text-amber-300 font-bold border border-amber-700 px-3 py-1 rounded-full uppercase">คำสั่ง Google Sheet Cloud Server (Prompt 3)</span>
+                        <button onclick="copyPromptText('prompt-db-code')" class="text-xs bg-slate-700 hover:bg-amber-600 text-white transition px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> คัดลอกคำสั่ง
+                        </button>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl overflow-x-auto max-h-[200px] overflow-y-auto">
+                        <pre class="text-xs sm:text-sm font-mono text-green-400 leading-relaxed whitespace-pre-wrap font-sarabun" id="prompt-db-code">ฉันใช้ Google Sheets เป็นฐานข้อมูลเก็บประวัติ และมี URL ระบบ App Script Web App ตระกูล script.google.com/macros/s/... ดังนี้: [นำ URL ของคุณมาวางตรงนี้]
+
+ช่วยวิเคราะห์ไฟล์ HTML ดิจิทัลแพลนของฉัน แล้วตั้งค่าตัวแปร URL และอัปเดตโค้ด JavaScript ที่ใช้ทำการ Fetch ดาต้าส่งบันทึกหลังสอนและแบบฟอร์มการนิเทศ ให้สามารถสื่อสารและเชื่อมต่อไปยังลิงก์ Google Sheets นี้ได้อย่างปลอดภัยและมีประสิทธิภาพ ส่งเฉพาะโค้ดไฟล์ที่ปรับแก้เสร็จสมบูรณ์กลับคืนมาทันที</pre>
+                    </div>
+                </div>
+
+                <!-- Troubleshoot Prompt -->
+                <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700/80">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs bg-rose-950/80 text-rose-300 font-bold border border-rose-700 px-3 py-1 rounded-full uppercase">กรณีมี Error หรือระบบเชื่อมต่อไม่ได้ (CORS Policy Error)</span>
+                        <button onclick="copyPromptText('prompt-err-code')" class="text-xs bg-slate-700 hover:bg-rose-600 text-white transition px-3 py-1.5 rounded-lg flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> คัดลอกคำสั่ง
+                        </button>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl overflow-x-auto max-h-[200px] overflow-y-auto">
+                        <pre class="text-xs sm:text-sm font-mono text-green-400 leading-relaxed whitespace-pre-wrap font-sarabun" id="prompt-err-code">ฉันกดบันทึกผลงานแล้วพบปัญหาคือระบบมี Error เกี่ยวกับ CORS Policy หรือส่งข้อมูลลงเซิร์ฟเวอร์แล้วค้างไม่มีอะไรเกิดขึ้น 
+
+ช่วยวิเคราะห์และตรวจสอบ ฟังก์ชัน doGet(e) และ doPost(e) รวมถึงการตอบกลับ ContentService.MimeType.JSON ฝั่ง Google Apps Script ใหม่ ว่ามีการเปิดการตอบกลับ CORS (Access-Control-Allow-Origin: *) และตรงฝั่งหน้าเว็บ JavaScript มีการแนบอาร์กิวเมนต์ fetch() สื่อสารกันถูกต้องหรือเปล่า ส่งโค้ดที่ฟิกซ์แล้วแยกเป็น 2 ส่วนฝั่งชีทและฝั่งเว็บให้ฉันเพื่อแก้ไขปัญหานี้ที</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inter-linking Notice (Simplified for absolute beginners) -->
+            <div class="bg-indigo-950/40 rounded-xl p-6 border border-indigo-500/20 mt-8 max-w-4xl mx-auto shadow-inner text-center font-sarabun text-sm text-indigo-200">
+                <h4 class="font-bold text-base text-indigo-300 font-prompt mb-3"><i class="fa-solid fa-link mr-1"></i> 💡 วิธีเชื่อมต่อ 2 เว็บไซต์เข้าหากัน (สไตล์คนเขียนโค้ดไม่เป็น)</h4>
+                <div class="text-left max-w-2xl mx-auto space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                    <p class="flex items-start gap-2">
+                        <span class="bg-emerald-600 text-white w-5 h-5 rounded-full flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">1</span>
+                        <span>คุณครูคัดลอก (Copy) ลิงก์ <strong>"หน้าเว็บบอร์ดสำรวจนักเรียน (MyFuture)"</strong> ที่ได้มาจากขั้นตอนนำขึ้น GitHub Pages เรียบร้อยแล้ว</span>
+                    </p>
+                    <p class="flex items-start gap-2">
+                        <span class="bg-emerald-600 text-white w-5 h-5 rounded-full flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">2</span>
+                        <span>ส่งไฟล์ <strong>Guidance-Digital-Plan.html</strong> (แผนครูแนะแนว) เข้าไปคุยกับ Gemini ในห้องแชทเดิม</span>
+                    </p>
+                    <p class="flex items-start gap-2">
+                        <span class="bg-emerald-600 text-white w-5 h-5 rounded-full flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">3</span>
+                        <span>คุณครูสามารถคลิกเลือกแท็บ <strong class="text-white underline">"สำหรับ เชื่อม 2 เว็บไซต์"</strong> ด้านบนนี้ และกดปุ่มคัดลอกคำสั่ง นำไปส่งต่อให้ Gemini แก้ไขได้อย่างง่ายดายครับ!</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management & Trainers Section (From Poster Image) -->
+    <section id="team" class="py-16 bg-slate-50 border-t border-b border-slate-200/60 scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-teal-600 font-bold tracking-wider uppercase text-xs">Our Leadership &amp; Trainers</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-1 font-prompt">ผู้บริหารและคณะวิทยากรผู้ดำเนินงาน</h2>
+                <p class="mt-2 text-sm text-gray-500 font-sarabun">คณะผู้จัดตั้งและผู้รับผิดชอบโครงการอบรมเชิงปฏิบัติการ แพลตฟอร์ม HONGSON THE ONE</p>
+            </div>
+
+            <!-- Leadership & Head Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
+                
+                <!-- Leader 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
+                    <div class="w-20 h-20 bg-indigo-50 text-indigo-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-indigo-100">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="bg-blue-50 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-md border border-blue-100">ผู้บริหาร</span>
+                    <h3 class="font-bold text-slate-900 mt-2 text-base">นายอัมพวาร อิตุพร</h3>
+                    <p class="text-xs text-slate-500 font-sarabun mt-1">คณะผู้บริหารส่งเสริมเทคโนโลยีและการศึกษา</p>
+                </div>
+
+                <!-- Leader 2 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
+                    <div class="w-20 h-20 bg-indigo-50 text-indigo-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-indigo-100">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="bg-blue-50 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-md border border-blue-100">ผู้บริหาร</span>
+                    <h3 class="font-bold text-slate-900 mt-2 text-base">นางลลิภัทร สืบเมือง</h3>
+                    <p class="text-xs text-slate-500 font-sarabun mt-1">คณะผู้บริหารขับเคลื่อนพื้นที่นวัตกรรมการศึกษา</p>
+                </div>
+
+                <!-- Head of Guidance -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
+                    <div class="w-20 h-20 bg-teal-50 text-teal-700 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-teal-100">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <span class="bg-teal-50 text-teal-800 text-[10px] font-bold px-2 py-0.5 rounded-md border border-teal-100">หัวหน้างานแนะแนว</span>
+                    <h3 class="font-bold text-slate-900 mt-2 text-base">นายอภิวัฒน์ ทองรุ่ง</h3>
+                    <p class="text-xs text-slate-500 font-sarabun mt-1">ผู้จัดตั้งและประสานงานเครือข่ายแนะแนว</p>
+                </div>
+
+            </div>
+
+            <!-- Trainers Grid -->
+            <div class="border-t border-slate-200/80 pt-10">
+                <h3 class="text-center font-bold text-lg text-slate-800 mb-8 font-prompt">คณะวิทยากรผู้จัดการอบรม</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                    
+                    <!-- Trainer 1 -->
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 text-center shadow-sm">
+                        <div class="w-14 h-14 bg-slate-50 text-slate-700 rounded-full flex items-center justify-center text-xl mx-auto mb-3 border border-slate-100">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">น.ส.นวลจันทร์ ใจนิยมไพร</h4>
+                        <p class="text-[10px] text-slate-500 font-sarabun mt-1">วิทยากรวิชาการ</p>
+                    </div>
+
+                    <!-- Trainer 2 -->
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 text-center shadow-sm">
+                        <div class="w-14 h-14 bg-slate-50 text-slate-700 rounded-full flex items-center justify-center text-xl mx-auto mb-3 border border-slate-100">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">น.ส.รินดา ศิริสวัสดิ์</h4>
+                        <p class="text-[10px] text-slate-500 font-sarabun mt-1">วิทยากรวิชาการ</p>
+                    </div>
+
+                    <!-- Trainer 3 (You/Developer) -->
+                    <div class="bg-indigo-50 rounded-xl p-4 border border-indigo-200 text-center shadow-sm">
+                        <div class="w-14 h-14 bg-indigo-100 text-indigo-800 rounded-full flex items-center justify-center text-xl mx-auto mb-3 border border-indigo-200">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-indigo-950 font-prompt">นายสาธิต ศิริวัชน์</h4>
+                        <p class="text-[10px] text-indigo-700 font-semibold font-sarabun mt-1">วิทยากรเทคโนโลยี & AI</p>
+                    </div>
+
+                    <!-- Trainer 4 -->
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 text-center shadow-sm">
+                        <div class="w-14 h-14 bg-slate-50 text-slate-700 rounded-full flex items-center justify-center text-xl mx-auto mb-3 border border-slate-100">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">นายนพพร สมบูรณ์ชัย</h4>
+                        <p class="text-[10px] text-slate-500 font-sarabun mt-1">วิทยากรวิชาการ</p>
+                    </div>
+
+                    <!-- Trainer 5 -->
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 text-center shadow-sm">
+                        <div class="w-14 h-14 bg-slate-50 text-slate-700 rounded-full flex items-center justify-center text-xl mx-auto mb-3 border border-slate-100">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">นายวัชรพล ศรีราช</h4>
+                        <p class="text-[10px] text-slate-500 font-sarabun mt-1">วิทยากรวิชาการ</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Deploy Section -->
+    <section id="deploy" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <i class="fa-brands fa-github text-5xl text-gray-900 mb-3 animate-bounce"></i>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 font-prompt">วิธีการนำขึ้นระบบออนไลน์และเปิดใช้งานเว็บไซต์</h2>
+                <p class="mt-2 text-sm text-gray-500 font-sarabun">เผยแพร่ผลงานนวัตกรรมดิจิทัลของคุณผ่านเครือข่ายอินเทอร์เน็ตสากลด้วยตนเองฟรีตลอดชีพ</p>
+            </div>
+
+            <!-- Steps Progress List -->
+            <div class="space-y-6 font-sarabun text-sm text-gray-600">
+                <!-- Step 1 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300">
+                    <div class="w-8 h-8 rounded-full bg-indigo-900 text-white font-bold flex items-center justify-center shrink-0 font-mono mt-0.5">1</div>
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <h4 class="font-bold text-base text-gray-950 font-prompt">สร้างคลังเก็บโค้ด (New Repository) บน GitHub</h4>
+                            <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-1.5 px-3.5 rounded-lg flex items-center gap-1.5 transition-all w-fit shrink-0">
+                                <i class="fa-brands fa-github"></i> เปิดเว็บไซต์ GitHub.com
+                            </a>
+                        </div>
+                        <p class="leading-relaxed text-gray-600">ลงทะเบียนหรือล็อกอินเข้าใช้งานบัญชี GitHub จากนั้นกดคลิกปุ่ม <span class="bg-gray-200 text-gray-800 font-bold px-2 py-0.5 rounded text-xs border border-gray-300">New</span> เพื่อสร้าง Repository ตั้งชื่อคลังข้อมูลของคุณ (เช่น <code>my-future-mhs</code>) แล้วเลื่อนลงไปล่างสุดคลิกปุ่มสีเขียว <span class="bg-emerald-600 text-white font-bold px-2 py-0.5 rounded text-xs">Create repository</span></p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300">
+                    <div class="w-8 h-8 rounded-full bg-indigo-900 text-white font-bold flex items-center justify-center shrink-0 font-mono mt-0.5">2</div>
+                    <div class="space-y-2 flex-1">
+                        <h4 class="font-bold text-base text-gray-950 font-prompt">สร้างไฟล์เว็บไซต์หลัก (index.html)</h4>
+                        <p class="leading-relaxed text-gray-600">ในหน้าถัดไปของระบบคลังข้อมูล มองหาปุ่มหรือลิงก์คำว่า <span class="text-blue-600 font-bold underline">creating a new file</span> พิมพ์ในช่องใส่ชื่อไฟล์ด้านบนว่า <code class="bg-yellow-100 text-yellow-800 font-bold px-1.5 py-0.5 rounded text-xs border border-yellow-200">index.html</code> <strong>(จำเป็นต้องเป็นตัวพิมพ์เล็กทั้งหมด ห้ามมีเว้นวรรค)</strong></p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300">
+                    <div class="w-8 h-8 rounded-full bg-indigo-900 text-white font-bold flex items-center justify-center shrink-0 font-mono mt-0.5">3</div>
+                    <div class="space-y-2 flex-1">
+                        <h4 class="font-bold text-base text-gray-950 font-prompt">วางโค้ดและยืนยันการบันทึก (Commit Changes)</h4>
+                        <p class="leading-relaxed text-gray-600">คัดลอกตัวโค้ด HTML ล่าสุดที่เสร็จสมบูรณ์จาก AI มาวาง (Paste) ลงในช่องแก้ไขกว้างๆ ด้านล่าง เมื่อวางโค้ดเรียบร้อยให้คลิกปุ่มสีเขียวขวาบน <span class="bg-emerald-600 text-white font-bold px-2 py-1 rounded text-xs">Commit changes...</span> และคลิกซ้ำอีกครั้งในหน้าต่างยืนยันเพื่อเซฟไฟล์ลงระบบ</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300">
+                    <div class="w-8 h-8 rounded-full bg-indigo-900 text-white font-bold flex items-center justify-center shrink-0 font-mono mt-0.5">4</div>
+                    <div class="space-y-2 flex-1">
+                        <h4 class="font-bold text-base text-gray-950 font-prompt">เปิดรันระบบ Pages</h4>
+                        <p class="leading-relaxed text-gray-600">ไปที่แท็บเมนูด้านบนรูปเฟือง <i class="fa-solid fa-gear text-slate-500 mx-1"></i> <strong>Settings</strong> > มองหารายการเมนูฝั่งซ้ายชื่อ <strong>Pages</strong> > ในกลุ่มข้อความ Branch ให้สวิตช์ปรับเปลี่ยนจาก <em>None</em> ให้เป็น <strong class="bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded border border-slate-300">main</strong> หรือ master แล้วกดบันทึก <strong>Save</strong></p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300">
+                    <div class="w-8 h-8 rounded-full bg-indigo-900 text-white font-bold flex items-center justify-center shrink-0 font-mono mt-0.5">5</div>
+                    <div class="space-y-2 flex-1">
+                        <h4 class="font-bold text-base text-gray-950 font-prompt">รับที่อยู่ลิงก์เว็บแอปสากลของคุณ</h4>
+                        <p class="leading-relaxed text-gray-600">สลับคลิกแท็บ <i class="fa-solid fa-circle-play text-slate-500 mx-1"></i> <strong>Actions</strong> รอสัญญาณรันระบบประมาณ 1-2 นาที เมื่อหน้าต่างระบบขึ้นไฟกระพริบสีเขียว 🟢 ให้เข้าไปคลิกและนำลิงก์ใต้คำว่า <strong>deploy</strong> เพื่อนำ URL ไปใช้จัดระบบแนะแนวและส่งมอบผลงานได้เลย!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 py-12 border-t border-slate-800 text-center text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-md">
+                    <img src="https://i.postimg.cc/2Sdscm4z/T-Folio-(1).png" alt="Logo" class="w-6 h-6 object-contain rounded-full">
+                </div>
+                <span class="font-bold text-white font-prompt">HONGSON THE ONE Sandbox Hub</span>
+            </div>
+            <p class="text-sm font-sarabun mb-1">โครงการจัดตั้งระบบแนะแนวและจิตวิทยาการเรียนรู้เชิงรุก (Active Learning Ecosystem)</p>
+            <p class="text-sm font-sarabun mb-1">งานเครือข่ายโรงเรียนนำร่องพื้นที่นวัตกรรมการศึกษา จังหวัดแม่ฮ่องสอน</p>
+            <p class="text-sm font-sarabun mb-1">โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</p>
+            <p class="text-sm font-sarabun mb-8">จัดโดย ศูนย์แนะแนวจังหวัดแม่ฮ่องสอน</p>
+            
+            <!-- Developer/Trainer Attribution -->
+            <div class="inline-flex items-center gap-2 px-5 py-3 bg-slate-950 rounded-full shadow-lg text-slate-300 text-xs sm:text-sm font-medium border border-slate-800 mx-auto transition-all hover:scale-[1.02] duration-300">
+                <i class="fa-solid fa-code text-emerald-400"></i>
+                <span class="ml-1 opacity-90">อำนวยการและจัดการเวิร์กชอปอบรมครูโดย:</span>
+                <span class="text-white font-bold tracking-wide">นายสาธิต ศิริวัชน์ (Mr.Satit Siriwach)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Switch Prompt Categories
+        function switchPromptCategory(cat) {
+            const tabPlan = document.getElementById('tab-cat-plan');
+            const tabDiscovery = document.getElementById('tab-cat-discovery');
+            const tabIntegration = document.getElementById('tab-cat-integration');
+            const tabDatabase = document.getElementById('tab-cat-database');
+
+            const sectionPlan = document.getElementById('prompt-cat-plan');
+            const sectionDiscovery = document.getElementById('prompt-cat-discovery');
+            const sectionIntegration = document.getElementById('prompt-cat-integration');
+            const sectionDatabase = document.getElementById('prompt-cat-database');
+
+            const activeClass = "px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
+            const inactiveClass = "px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5";
+
+            tabPlan.className = inactiveClass;
+            tabDiscovery.className = inactiveClass;
+            tabIntegration.className = inactiveClass;
+            tabDatabase.className = inactiveClass;
+
+            sectionPlan.classList.add('hidden');
+            sectionDiscovery.classList.add('hidden');
+            sectionIntegration.classList.add('hidden');
+            sectionDatabase.classList.add('hidden');
+
+            if (cat === 'plan') {
+                tabPlan.className = activeClass;
+                sectionPlan.classList.remove('hidden');
+            } else if (cat === 'discovery') {
+                tabDiscovery.className = activeClass;
+                sectionDiscovery.classList.remove('hidden');
+            } else if (cat === 'integration') {
+                tabIntegration.className = activeClass;
+                sectionIntegration.classList.remove('hidden');
+            } else {
+                tabDatabase.className = activeClass;
+                sectionDatabase.classList.remove('hidden');
+            }
+        }
+
+        // Copy Prompt to Clipboard
+        function copyPromptText(id) {
+            const preElement = document.getElementById(id);
+            if (!preElement) return;
+
+            const text = preElement.innerText;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        showSuccessAlert();
+                    })
+                    .catch(() => {
+                        fallbackCopyPrompt(text);
+                    });
+            } else {
+                fallbackCopyPrompt(text);
+            }
+        }
+
+        function fallbackCopyPrompt(text) {
+            try {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                if (successful) {
+                    showSuccessAlert();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'เกิดข้อขัดข้อง',
+                        text: 'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลากคลุมและคัดลอกด้วยตนเอง',
+                        confirmButtonColor: '#312e81'
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function showSuccessAlert() {
+            Swal.fire({
+                icon: 'success',
+                title: 'คัดลอกสำเร็จ!',
+                text: 'นำไปวางส่งคำสั่ง (Paste) ใน Google Gemini ได้เลย',
+                timer: 2000,
+                showConfirmButton: false,
+                toast: true,
+                position: 'top-end'
+            });
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuBtn.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')){
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }else{
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>
